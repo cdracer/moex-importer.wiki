@@ -11,11 +11,9 @@ class MoexImporter()
 ```
 
 Class MoexImporter implements https-queries to MOEX ISS API.
-You should to create at least one instance to work wirh other objects in the package.
-
+You should to create at least one instance to work with other objects in the package. \     
 Base methods allow to get generic information about available engines and markets,
-request securities lists and quotes.
-
+request securities lists and quotes. \     
 Quotes requests are wrapped in the MoexSecurity class to improve convenience.
 
 <a id="MoexImporter.MoexImporter.__init__"></a>
@@ -24,11 +22,11 @@ Quotes requests are wrapped in the MoexSecurity class to improve convenience.
 
 ```python
 def __init__(
-        _header={
+        header={
             'user-agent':
             'Mozilla/5.0 (Macintosh; Intel Mac OS X x.y; rv:42.0) Gecko/20100101 Firefox/42.0',
         },
-        _loadinfo=False)
+        loadinfo=False)
 ```
 
 Class constructor initializes base variables and load information about
@@ -36,10 +34,10 @@ engines and markets if flag `_loadinfo` is `True`
 
 Parameters
 ----------
-_header : dict, optional
+header : dict, optional
     HTTP-header for all requests to MOEX ISS API.
-_loadinfo: boolean, optional
-    If True, engines and markets lists are requested from MOEX ISS. You may get
+loadinfo: boolean, optional
+    If `True`, engines and markets lists are requested from MOEX ISS. You may get
     this information later with methods getEngines and getMarkets.
 
 <a id="MoexImporter.MoexImporter.getEngines"></a>
@@ -62,54 +60,54 @@ array_like
 #### getMarkets
 
 ```python
-def getMarkets(_engine)
+def getMarkets(engine)
 ```
 
 Returns the list of markets.
 
 Parameters
 ----------
-_engine: str
+engine: str
     The engine string identifier to get markets list.
 
 Returns
 -------
 array_like
-    List of markets for the specific _engine.
+    List of markets for the specific `engine`.
 
 <a id="MoexImporter.MoexImporter.getSecurity"></a>
 
 #### getSecurity
 
 ```python
-def getSecurity(_seccode)
+def getSecurity(seccode)
 ```
 
 Returns the specific data for the security.
 
 Parameters
 ----------
-_seccode: str
+seccode: str
     Security ticker.
 
 Returns
 -------
 array_like
-    List of specific data for `_seccode`.
+    List of specific data for `seccode`.
 
 <a id="MoexImporter.MoexImporter.searchForSecurity"></a>
 
 #### searchForSecurity
 
 ```python
-def searchForSecurity(_secpart)
+def searchForSecurity(secpart)
 ```
 
-Returns the list of all securities with the specific `_secpart` of the name or ticker.
+Returns the list of all securities with the specific `secpart` of the name or ticker.
 
 Parameters
 ----------
-_secpart: str
+secpart: str
     Part of the security name or ticker.
 
 Returns
@@ -122,14 +120,14 @@ array_like
 #### searchForSecurityTraded
 
 ```python
-def searchForSecurityTraded(_secpart)
+def searchForSecurityTraded(secpart)
 ```
 
-Returns the list of traded securities with the specific `_secpart` of the name or ticker.
+Returns the list of traded securities with the specific `secpart` of the name or ticker.
 
 Parameters
 ----------
-_secpart: str
+secpart: str
     Part of the security name or ticker.
 
 Returns
@@ -142,14 +140,14 @@ array_like
 #### searchForSecurityNonTraded
 
 ```python
-def searchForSecurityNonTraded(_secpart)
+def searchForSecurityNonTraded(secpart)
 ```
 
-Returns the list of non-traded securities with the specific `_secpart` of the name or ticker.
+Returns the list of non-traded securities with the specific `secpart` of the name or ticker.
 
 Parameters
 ----------
-_secpart: str
+secpart: str
     Part of the security name or ticker.
 
 Returns
@@ -297,32 +295,69 @@ array_like
 #### getHistoryQuotes
 
 ```python
-def getHistoryQuotes(_engine, _market, _board, _seccode, _from, _till,
-                     _tsession, _start)
+def getHistoryQuotes(engine, market, board, seccode, dtfrom, dttill, tsession,
+                     start)
 ```
 
 Returns quotes for the specific security.
 
 Parameters
 ----------
-_engine: str
+engine: str
     Specify engine for quotes.
-_market: str
+market: str
     Specify market for quotes.
-_board: str
+board: str
     Specify board for quotes.
-_seccode: str
+seccode: str
     Security ticker.
-_from: date
+dtfrom: date
     Left bound of daterange for quotes.
-_till: date
+dttill: date
     Right bound of daterange for quotes.
-_tsession: MoexSessions
+tsession: MoexSessions
     Specify trading session for quotes.
-_start: int
+start: int
     Specify cursor for query. MOEX ISS returns only
     limited number of quotes per request. You have to
     shift the cursor to get the next portion.
+
+Returns
+-------
+array_like
+    List of quotes.
+
+<a id="MoexImporter.MoexImporter.getCandles"></a>
+
+#### getCandles
+
+```python
+def getCandles(engine, market, board, seccode, dtfrom, dttill, start,
+               candleperiod)
+```
+
+Returns candles for the specific security.
+
+Parameters
+----------
+engine: str
+    Specify engine for quotes.
+market: str
+    Specify market for quotes.
+board: str
+    Specify board for quotes.
+seccode: str
+    Security ticker.
+dtfrom: date
+    Left bound of daterange for quotes.
+dttill: date
+    Right bound of daterange for quotes.
+start: int
+    Specify cursor for query. MOEX ISS returns only
+    limited number of quotes per request. You have to
+    shift the cursor to get the next portion.
+candleperiod: MoexCandlePeriods
+    Period for candle.
 
 Returns
 -------
@@ -352,7 +387,7 @@ before.
 #### \_\_init\_\_
 
 ```python
-def __init__(_seccode, _mi)
+def __init__(seccode, mi)
 ```
 
 Class constructor initializes base variables
@@ -361,9 +396,9 @@ MOEX ISS.
 
 Parameters
 ----------
-_seccode: str
+seccode: str
     Security ticker from MOEX.
-_mi: MoexImporter
+mi: MoexImporter
     The object of MoexImporter that was
     created before. You can't use the class
     without this object.
@@ -373,41 +408,41 @@ _mi: MoexImporter
 #### getHistoryQuotesAsDataFrame
 
 ```python
-def getHistoryQuotesAsDataFrame(_dtf,
-                                _dtt,
-                                _board=None,
-                                _ts=MoexSessions.MainSession)
+def getHistoryQuotesAsDataFrame(dtfrom,
+                                dttill,
+                                board=None,
+                                ts=MoexSessions.MainSession)
 ```
 
 Returns quotes for the security as a pandas dataframe.
 
 Parameters
 ----------
-_dtf: date
+dtfrom: date
     The left bound of the range to request quotes.
-_dtt: date
+dttill: date
     The right bound of the range to request quotes.
-_board: str, optional
+board: str, optional
     Request quotes for the specific board. The primary board
     is used if the parameter is ommited. You can check
     class attribute `boards` to get all available boards.
-_ts: MoexSessions, optional
+ts: MoexSessions, optional
     Request quotes for the specific session. The main session
     is used if the parameter is ommited.
 
 Returns
 --------
 pd.DataFrame
-    Quotes as pandas dataframe.
-    Columns:
-    'TRADEDATE' - date of the quote,
-    'OPEN' - open price,
-    'HIGH' - high price,
-    'LOW' - low price,
-    'CLOSE' - last price,
-    'YIELD' - yield to maturity, may be None for non-bonds,
-    'DURATION' - duration in days, may be None for non-bonds,
-    'VALUE' - trading value in rubles,
+    Quotes as pandas dataframe.  
+    Columns:  
+    'TRADEDATE' - date of the quote,  
+    'OPEN' - open price,  
+    'HIGH' - high price,  
+    'LOW' - low price,  
+    'CLOSE' - last price,  
+    'YIELD' - yield to maturity, may be None for non-bonds,  
+    'DURATION' - duration in days, may be None for non-bonds,  
+    'VALUE' - trading value in rubles,  
     'QUANTITY' - trading value in securities.
 
 <a id="MoexSecurity.MoexSecurity.getHistoryQuotesAsArray"></a>
@@ -415,39 +450,214 @@ pd.DataFrame
 #### getHistoryQuotesAsArray
 
 ```python
-def getHistoryQuotesAsArray(_dtf,
-                            _dtt,
-                            _board=None,
-                            _ts=MoexSessions.MainSession)
+def getHistoryQuotesAsArray(dtfrom,
+                            dttill,
+                            board=None,
+                            ts=MoexSessions.MainSession)
 ```
 
 Returns quotes for the security as an array of dicts.
 
 Parameters
 ----------
-_dtf: date
+dtfrom: date
     The left bound of the range to request quotes.
-_dtt: date
+dttill: date
     The right bound of the range to request quotes.
-_board: str, optional
+board: str, optional
     Request quotes for the specific board. The primary board
     is used if the parameter is ommited. You can check
     class attribute `boards` to get all available boards.
-_ts: MoexSessions, optional
+ts: MoexSessions, optional
     Request quotes for the specific session. The main session
     is used if the parameter is ommited.
 
 Returns
 --------
 array_like
-    Quotes as an array of dicts.
-    Dict keys:
-    'TRADEDATE' - date of the quote,
-    'OPEN' - open price,
-    'HIGH' - high price,
-    'LOW' - low price,
-    'CLOSE' - last price,
-    'YIELD' - yield to maturity, may be None for non-bonds,
-    'DURATION' - duration in days, may be None for non-bonds,
-    'VALUE' - trading value in rubles,
+    Quotes as an array of dicts.  
+    Dict keys:  
+    'TRADEDATE' - date of the quote,  
+    'OPEN' - open price,  
+    'HIGH' - high price,  
+    'LOW' - low price,  
+    'CLOSE' - last price,  
+    'YIELD' - yield to maturity, may be None for non-bonds,  
+    'DURATION' - duration in days, may be None for non-bonds,  
+    'VALUE' - trading value in rubles,  
     'QUANTITY' - trading value in securities.
+
+<a id="MoexSecurity.MoexSecurity.getCandleQuotesAsDataFrame"></a>
+
+#### getCandleQuotesAsDataFrame
+
+```python
+def getCandleQuotesAsDataFrame(dtfrom,
+                               dttill,
+                               board=None,
+                               interval=MoexCandlePeriods.Period1Day)
+```
+
+Returns candles for the security as a pandas dataframe.
+
+Parameters
+----------
+dtfrom: date
+    The left bound of the range to request quotes.
+dttill: date
+    The right bound of the range to request quotes.
+board: str, optional
+    Request quotes for the specific board. The primary board
+    is used if the parameter is ommited. You can check
+    class attribute `boards` to get all available boards.
+interval: MoexCandlePeriods, optional
+    Request candles for the specified period. Default is 1 day.
+
+Returns
+--------
+pd.DataFrame
+    Candles as pandas dataframe.
+    Columns:
+    'begin' - begin time of the candle,
+    'end' - end time of the candle,
+    'open' - open price,
+    'high' - high price,
+    'low' - low price,
+    'close' - last price,
+    'value' - trading value in rubles,
+    'quantity' - trading value in securities.
+
+<a id="MoexSecurity.MoexSecurity.getCandleQuotesAsArray"></a>
+
+#### getCandleQuotesAsArray
+
+```python
+def getCandleQuotesAsArray(dtfrom,
+                           dttill,
+                           board=None,
+                           interval=MoexCandlePeriods.Period1Day)
+```
+
+Returns quotes for the security as an array of dicts.
+
+Parameters
+----------
+dtfrom: date
+    The left bound of the range to request quotes.
+dttill: date
+    The right bound of the range to request quotes.
+board: str, optional
+    Request quotes for the specific board. The primary board
+    is used if the parameter is ommited. You can check
+    class attribute `boards` to get all available boards.
+interval: MoexCandlePeriods, optional
+    Request candles for the specified period. Default is 1 day.
+
+Returns
+--------
+array_like
+    Candles as an array of dicts.
+    Dict keys:
+    'begin' - begin time of the candle,
+    'end' - end time of the candle,
+    'open' - open price,
+    'high' - high price,
+    'low' - low price,
+    'close' - last price,
+    'value' - trading value in rubles,
+    'quantity' - trading value in securities.
+
+<a id="MoexCandlePeriods"></a>
+
+# MoexCandlePeriods
+
+<a id="MoexCandlePeriods.MoexCandlePeriods"></a>
+
+## MoexCandlePeriods Objects
+
+```python
+class MoexCandlePeriods(IntEnum)
+```
+
+Enum of candle periods.
+
+<a id="MoexCandlePeriods.MoexCandlePeriods.Period1Min"></a>
+
+#### Period1Min
+
+Period for 1 minute candles.
+
+<a id="MoexCandlePeriods.MoexCandlePeriods.Period10Min"></a>
+
+#### Period10Min
+
+Period for 10 minutes candles.
+
+<a id="MoexCandlePeriods.MoexCandlePeriods.Period1Hour"></a>
+
+#### Period1Hour
+
+Period for 1 hour candles.
+
+<a id="MoexCandlePeriods.MoexCandlePeriods.Period1Day"></a>
+
+#### Period1Day
+
+Period for 1 day candles.
+
+<a id="MoexCandlePeriods.MoexCandlePeriods.Period1Week"></a>
+
+#### Period1Week
+
+Period for 1 week candles.
+
+<a id="MoexCandlePeriods.MoexCandlePeriods.Period1Month"></a>
+
+#### Period1Month
+
+Period for 1 month candles.
+
+<a id="MoexCandlePeriods.MoexCandlePeriods.Period1Quarter"></a>
+
+#### Period1Quarter
+
+Period for 1 quarter candles.
+
+<a id="MoexSessions"></a>
+
+# MoexSessions
+
+<a id="MoexSessions.MoexSessions"></a>
+
+## MoexSessions Objects
+
+```python
+class MoexSessions(IntEnum)
+```
+
+Enum for MOEX sessions. Not applicable to all instruments.
+
+<a id="MoexSessions.MoexSessions.MorningSession"></a>
+
+#### MorningSession
+
+Morning trading session.
+
+<a id="MoexSessions.MoexSessions.MainSession"></a>
+
+#### MainSession
+
+Main trading session.
+
+<a id="MoexSessions.MoexSessions.EveningSession"></a>
+
+#### EveningSession
+
+Evening tradning session.
+
+<a id="MoexSessions.MoexSessions.TotalSessions"></a>
+
+#### TotalSessions
+
+Data for all sessions.
+
