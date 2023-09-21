@@ -1,8 +1,8 @@
-<a id="moeximporter"></a>
+<a id="MoexImporter"></a>
 
-# moeximporter
+# MoexImporter
 
-<a id="moeximporter.MoexImporter"></a>
+<a id="MoexImporter.MoexImporter"></a>
 
 ## MoexImporter Objects
 
@@ -18,7 +18,7 @@ request securities lists and quotes.
 
 Quotes requests are wrapped in the MoexSecurity class to improve convenience.
 
-<a id="moeximporter.MoexImporter.__init__"></a>
+<a id="MoexImporter.MoexImporter.__init__"></a>
 
 #### \_\_init\_\_
 
@@ -42,7 +42,7 @@ _loadinfo: boolean, optional
     If True, engines and markets lists are requested from MOEX ISS. You may get
     this information later with methods getEngines and getMarkets.
 
-<a id="moeximporter.MoexImporter.getEngines"></a>
+<a id="MoexImporter.MoexImporter.getEngines"></a>
 
 #### getEngines
 
@@ -57,7 +57,7 @@ Returns
 array_like
     List of engines.
 
-<a id="moeximporter.MoexImporter.getMarkets"></a>
+<a id="MoexImporter.MoexImporter.getMarkets"></a>
 
 #### getMarkets
 
@@ -77,7 +77,7 @@ Returns
 array_like
     List of markets for the specific _engine.
 
-<a id="moeximporter.MoexImporter.getSecurity"></a>
+<a id="MoexImporter.MoexImporter.getSecurity"></a>
 
 #### getSecurity
 
@@ -97,7 +97,7 @@ Returns
 array_like
     List of specific data for `_seccode`.
 
-<a id="moeximporter.MoexImporter.searchForSecurity"></a>
+<a id="MoexImporter.MoexImporter.searchForSecurity"></a>
 
 #### searchForSecurity
 
@@ -117,7 +117,7 @@ Returns
 array_like
     List of securities.
 
-<a id="moeximporter.MoexImporter.searchForSecurityTraded"></a>
+<a id="MoexImporter.MoexImporter.searchForSecurityTraded"></a>
 
 #### searchForSecurityTraded
 
@@ -137,7 +137,7 @@ Returns
 array_like
     List of securities.
 
-<a id="moeximporter.MoexImporter.searchForSecurityNonTraded"></a>
+<a id="MoexImporter.MoexImporter.searchForSecurityNonTraded"></a>
 
 #### searchForSecurityNonTraded
 
@@ -157,7 +157,7 @@ Returns
 array_like
     List of securities.
 
-<a id="moeximporter.MoexImporter.getSecuritiesAll"></a>
+<a id="MoexImporter.MoexImporter.getSecuritiesAll"></a>
 
 #### getSecuritiesAll
 
@@ -172,7 +172,7 @@ Returns
 array_like
     List of securities.
 
-<a id="moeximporter.MoexImporter.getSecuritiesAllTraded"></a>
+<a id="MoexImporter.MoexImporter.getSecuritiesAllTraded"></a>
 
 #### getSecuritiesAllTraded
 
@@ -187,7 +187,7 @@ Returns
 array_like
     List of securities.
 
-<a id="moeximporter.MoexImporter.getSecuritiesAllNonTraded"></a>
+<a id="MoexImporter.MoexImporter.getSecuritiesAllNonTraded"></a>
 
 #### getSecuritiesAllNonTraded
 
@@ -202,7 +202,7 @@ Returns
 array_like
     List of securities.
 
-<a id="moeximporter.MoexImporter.getBondsAll"></a>
+<a id="MoexImporter.MoexImporter.getBondsAll"></a>
 
 #### getBondsAll
 
@@ -217,7 +217,7 @@ Returns
 array_like
     List of securities.
 
-<a id="moeximporter.MoexImporter.getBondsAllTraded"></a>
+<a id="MoexImporter.MoexImporter.getBondsAllTraded"></a>
 
 #### getBondsAllTraded
 
@@ -232,7 +232,7 @@ Returns
 array_like
     List of securities.
 
-<a id="moeximporter.MoexImporter.getBondsAllNonTraded"></a>
+<a id="MoexImporter.MoexImporter.getBondsAllNonTraded"></a>
 
 #### getBondsAllNonTraded
 
@@ -247,7 +247,7 @@ Returns
 array_like
     List of securities.
 
-<a id="moeximporter.MoexImporter.getSharesAll"></a>
+<a id="MoexImporter.MoexImporter.getSharesAll"></a>
 
 #### getSharesAll
 
@@ -262,7 +262,7 @@ Returns
 array_like
     List of securities.
 
-<a id="moeximporter.MoexImporter.getSharesAllTraded"></a>
+<a id="MoexImporter.MoexImporter.getSharesAllTraded"></a>
 
 #### getSharesAllTraded
 
@@ -277,7 +277,7 @@ Returns
 array_like
     List of securities.
 
-<a id="moeximporter.MoexImporter.getSharesAllNonTraded"></a>
+<a id="MoexImporter.MoexImporter.getSharesAllNonTraded"></a>
 
 #### getSharesAllNonTraded
 
@@ -292,7 +292,7 @@ Returns
 array_like
     List of securities.
 
-<a id="moeximporter.MoexImporter.getHistoryQuotes"></a>
+<a id="MoexImporter.MoexImporter.getHistoryQuotes"></a>
 
 #### getHistoryQuotes
 
