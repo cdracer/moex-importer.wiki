@@ -11,9 +11,11 @@ class MoexImporter()
 ```
 
 Class MoexImporter implements https-queries to MOEX ISS API.
-You should to create at least one instance to work with other objects in the package. \     
+You should to create at least one instance to work with other objects in the package.  
+
 Base methods allow to get generic information about available engines and markets,
-request securities lists and quotes. \     
+request securities lists and quotes.  
+
 Quotes requests are wrapped in the MoexSecurity class to improve convenience.
 
 <a id="MoexImporter.MoexImporter.__init__"></a>
@@ -34,9 +36,9 @@ engines and markets if flag `_loadinfo` is `True`
 
 Parameters
 ----------
-header : dict, optional  
-    HTTP-header for all requests to MOEX ISS API.  
-loadinfo: boolean, optional  
+header : dict, optional
+    HTTP-header for all requests to MOEX ISS API.
+loadinfo: boolean, optional
     If `True`, engines and markets lists are requested from MOEX ISS. You may get
     this information later with methods getEngines and getMarkets.
 
@@ -87,12 +89,12 @@ Returns the specific data for the security.
 
 Parameters
 ----------
-seccode: str  
+seccode: str
     Security ticker.
 
 Returns
 -------
-array_like  
+array_like
     List of specific data for `seccode`.
 
 <a id="MoexImporter.MoexImporter.searchForSecurity"></a>
@@ -107,12 +109,12 @@ Returns the list of all securities with the specific `secpart` of the name or ti
 
 Parameters
 ----------
-secpart: str  
+secpart: str
     Part of the security name or ticker.
 
 Returns
 -------
-array_like  
+array_like
     List of securities.
 
 <a id="MoexImporter.MoexImporter.searchForSecurityTraded"></a>
@@ -127,12 +129,12 @@ Returns the list of traded securities with the specific `secpart` of the name or
 
 Parameters
 ----------
-secpart: str  
+secpart: str
     Part of the security name or ticker.
 
 Returns
 -------
-array_like  
+array_like
     List of securities.
 
 <a id="MoexImporter.MoexImporter.searchForSecurityNonTraded"></a>
@@ -147,12 +149,12 @@ Returns the list of non-traded securities with the specific `secpart` of the nam
 
 Parameters
 ----------
-secpart: str  
+secpart: str
     Part of the security name or ticker.
 
 Returns
 -------
-array_like  
+array_like
     List of securities.
 
 <a id="MoexImporter.MoexImporter.getSecuritiesAll"></a>
@@ -502,16 +504,16 @@ Returns candles for the security as a pandas dataframe.
 
 Parameters
 ----------
-dtfrom: date  
-    The left bound of the range to request quotes.  
-dttill: date  
-    The right bound of the range to request quotes.  
-board: str, optional  
+dtfrom: date
+    The left bound of the range to request quotes.
+dttill: date
+    The right bound of the range to request quotes.
+board: str, optional
     Request quotes for the specific board. The primary board
     is used if the parameter is ommited. You can check
-    class attribute `boards` to get all available boards.  
-interval: MoexCandlePeriods, optional  
-    Request candles for the specified period. Default is 1 day.  
+    class attribute `boards` to get all available boards.
+interval: MoexCandlePeriods, optional
+    Request candles for the specified period. Default is 1 day.
 
 Returns
 --------
@@ -660,4 +662,3 @@ Evening tradning session.
 #### TotalSessions
 
 Data for all sessions.
-
